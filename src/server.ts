@@ -66,6 +66,11 @@ server.tool(
   'sandbox_initialize',
   'Start a new isolated Docker container running Node.js. Used to set up a sandbox session for multiple commands and scripts.',
   initializeSchema,
+  {
+    title: 'Initialize Sandbox',
+    destructiveHint: true,
+    openWorldHint: true,
+  },
   initializeSandbox
 );
 
@@ -73,6 +78,11 @@ server.tool(
   'sandbox_exec',
   'Execute one or more shell commands inside a running sandbox container. Requires a sandbox initialized beforehand.',
   execSchema,
+  {
+    title: 'Execute in Sandbox',
+    destructiveHint: true,
+    openWorldHint: true,
+  },
   execInSandbox
 );
 
@@ -83,6 +93,11 @@ server.tool(
   The code must be valid ESModules (import/export syntax). Best for complex workflows where you want to reuse the environment across multiple executions.
   When reading and writing from the Node.js processes, you always need to read from and write to the "./files" directory to ensure persistence on the mounted volume.`,
   runJsSchema,
+  {
+    title: 'Run JavaScript',
+    destructiveHint: true,
+    openWorldHint: true,
+  },
   runJs
 );
 
@@ -90,12 +105,16 @@ server.tool(
   'sandbox_stop',
   'Terminate and remove a running sandbox container. Should be called after finishing work in a sandbox initialized with sandbox_initialize.',
   stopSchema,
+  {
+    title: 'Stop Sandbox',
+    destructiveHint: true,
+  },
   stopSandbox
 );
 
 server.tool(
   'run_js_ephemeral',
-  `Run a JavaScript snippet in a temporary disposable container with optional npm dependencies, then automatically clean up. 
+  `Run a JavaScript snippet in a temporary disposable container with optional npm dependencies, then automatically clean up.
   The code must be valid ESModules (import/export syntax). Ideal for simple one-shot executions without maintaining a sandbox or managing cleanup manually.
   When reading and writing from the Node.js processes, you always need to read from and write to the "./files" directory to ensure persistence on the mounted volume.
   This includes images (e.g., PNG, JPEG) and other files (e.g., text, JSON, binaries).
@@ -108,20 +127,30 @@ server.tool(
   \`\`\`
 `,
   ephemeralSchema,
+  {
+    title: 'Run JavaScript (Ephemeral)',
+    destructiveHint: true,
+    openWorldHint: true,
+  },
   runJsEphemeral
 );
 
 server.tool(
   'get_dependency_types',
   `
-  Given an array of npm package names (and optional versions), 
-  fetch whether each package ships its own TypeScript definitions 
+  Given an array of npm package names (and optional versions),
+  fetch whether each package ships its own TypeScript definitions
   or has a corresponding @types/… package, and return the raw .d.ts text.
-  
-  Useful whenwhen you're about to run a Node.js script against an unfamiliar dependency 
+
+  Useful whenwhen you're about to run a Node.js script against an unfamiliar dependency
   and want to inspect what APIs and types it exposes.
   `,
   getDependencyTypesSchema,
+  {
+    title: 'Get Dependency Types',
+    readOnlyHint: true,
+    openWorldHint: true,
+  },
   getDependencyTypes
 );
 
@@ -129,6 +158,11 @@ server.tool(
   'search_npm_packages',
   'Search for npm packages by a search term and get their name, description, and a README snippet.',
   SearchNpmPackagesToolSchema.shape,
+  {
+    title: 'Search NPM Packages',
+    readOnlyHint: true,
+    openWorldHint: true,
+  },
   searchNpmPackages
 );
 
