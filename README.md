@@ -8,6 +8,10 @@ Node.js server implementing the Model Context Protocol (MCP) for running arbitra
 
 📦 [Available on Docker Hub](https://hub.docker.com/r/mcp/node-code-sandbox)
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/alfonsograziano-node-code-sandbox-mcp).
+
 ## Features
 
 - Start and manage isolated Node.js sandbox containers
